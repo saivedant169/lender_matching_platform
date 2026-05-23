@@ -168,8 +168,10 @@ Full interactive documentation (OpenAPI/Swagger) is served at **`/docs`**. Summa
 
 ### Adding a new lender (the common case)
 
-A lender is structured data. Add one entry to `backend/app/seed/lender_data.py` (or POST
-the same shape to `/api/lenders` + `/programs` + `/rules`):
+A lender is structured data. Build it in the UI (the **Lenders & Policies** screen adds,
+edits, toggles and deletes lenders, programs and rules — with a per-parameter editor),
+POST the same shape to `/api/lenders` + `/programs` + `/rules`, or add one entry to
+`backend/app/seed/lender_data.py`:
 
 ```python
 {

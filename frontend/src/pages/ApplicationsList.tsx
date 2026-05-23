@@ -43,6 +43,7 @@ export default function ApplicationsList() {
                 <th className="px-4 py-3">Industry</th>
                 <th className="px-4 py-3">State</th>
                 <th className="px-4 py-3">Amount</th>
+                <th className="px-4 py-3">Created</th>
                 <th className="px-4 py-3">Status</th>
               </tr>
             </thead>
@@ -63,6 +64,9 @@ export default function ApplicationsList() {
                   <td className="px-4 py-3 text-slate-600">{a.state ?? "—"}</td>
                   <td className="px-4 py-3 text-slate-600">
                     {a.amount != null ? `$${a.amount.toLocaleString()}` : "—"}
+                  </td>
+                  <td className="px-4 py-3 text-slate-500">
+                    {a.created_at ? new Date(a.created_at).toLocaleDateString() : "—"}
                   </td>
                   <td className="px-4 py-3">
                     <Badge tone={statusTone(a.status)}>{a.status}</Badge>

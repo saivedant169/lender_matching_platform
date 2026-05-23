@@ -84,9 +84,10 @@ ordering — best rate first), not merely the one with the widest margin.
 - **Async/background runs** — return `202 Accepted` with a run id and poll status, instead of
   running underwriting synchronously in the request (the status field and run states already
   support this).
-- **A structured rule editor** in the UI generated from `/api/lenders/rule-types` (typed
-  inputs per parameter), replacing the current JSON params editor; plus add/clone program
-  and rule flows.
+- **Bulk policy tooling** — cloning a program/tier, reordering rules by drag, and
+  importing a whole policy from a pasted spec. (The UI already supports adding, editing,
+  toggling and deleting lenders, programs and rules individually, with a structured,
+  per-parameter editor generated from `/api/lenders/rule-types`.)
 - **Richer data model** — fleet size, revolving/unsecured debt thresholds, multi-guarantor
   detail, and the additional rule types those unlock.
 - **Alembic migrations**, decimal money types, audit history of policy edits, and

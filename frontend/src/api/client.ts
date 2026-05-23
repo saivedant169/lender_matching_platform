@@ -7,9 +7,33 @@ import type {
   LenderSummary,
   MatchRun,
   MatchRunSummary,
+  ProgramOut,
   RuleOut,
   RuleTypeInfo,
 } from "./types";
+
+export interface RuleCreateBody {
+  rule_type: string;
+  params: Record<string, unknown>;
+  label?: string | null;
+  hard?: boolean;
+  program_id?: number | null;
+}
+
+export interface ProgramCreateBody {
+  name: string;
+  family?: string | null;
+  tier_rank?: number;
+  rate?: string | null;
+  description?: string | null;
+  rules?: RuleCreateBody[];
+}
+
+export interface LenderCreateBody {
+  name: string;
+  slug: string;
+  description?: string | null;
+}
 
 const BASE: string = import.meta.env.VITE_API_URL ?? "";
 
@@ -53,4 +77,16 @@ export const api = {
   ruleTypes: () => http<RuleTypeInfo[]>("/api/lenders/rule-types"),
   updateRule: (ruleId: number, body: { params?: Record<string, unknown>; active?: boolean }) =>
     http<RuleOut>(`/api/lenders/rules/${ruleId}`, { method: "PATCH", body: JSON.stringify(body) }),
+  createRule: (lenderId: number, body: RuleCreateBody) =>
+    http<RuleOut>(`/api/lenders/${lenderId}/rules`, { method: "POST", body: JSON.stringify(body) }),
+  deleteRule: (ruleId: number) =>
+    http<void>(`/api/lenders/rules/${ruleId}`, { method: "DELETE" }),
+  createProgram: (lenderId: number, body: ProgramCreateBody) =>
+    http<ProgramOut>(`/api/lenders/${lenderId}/programs`, { method: "POST", body: JSON.stringify(body) }),
+  deleteProgram: (programId: number) =>
+    http<void>(`/api/lenders/programs/${programId}`, { method: "DELETE" }),
+  createLender: (body: LenderCreateBody) =>
+    http<LenderOut>("/api/lenders", { method: "POST", body: JSON.stringify(body) }),
+  deleteLender: (lenderId: number) =>
+    http<void>(`/api/lenders/${lenderId}`, { method: "DELETE" }),
 };
