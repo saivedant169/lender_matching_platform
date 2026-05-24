@@ -28,3 +28,8 @@ dist/
 # Source/reference PDFs are intentionally never committed (assignment prompt +
 # confidential lender guideline documents). Their normalized data lives in the seed.
 *.pdf
+
+# Local screen recordings / media
+*.mov
+*.mp4
+*.webm
